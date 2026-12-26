@@ -1,0 +1,84 @@
+/* MaiStorage annual dinner theme. Colours to change are here. */
+:root{
+  --night:#0d1230; --wine:#3d0a1e; --red:#a3141f; --gold:#f2b441; --board:#fff6dd; --ink:#24070d;
+}
+@font-face{font-family:"Bebas Neue";src:url(../fonts/bebas-neue.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Barlow Semi Condensed";src:url(../fonts/barlow-semi-condensed.woff2) format("woff2");font-weight:600;font-display:swap}
+
+body,html{font-family:"Barlow Semi Condensed","Microsoft JhengHei","Microsoft YaHei","PingFang TC",Arial,sans-serif;background:var(--night)}
+#app{position:relative;background:linear-gradient(180deg,var(--night) 0%,#1f0d2c 48%,var(--wine) 100%)}
+
+/* curtains and two soft spotlights */
+#app:before,#app:after{content:"";position:absolute;top:0;bottom:0;width:17vw;background:url(../images/curtain.svg) 0 0/100% 100% no-repeat;pointer-events:none;z-index:0}
+#app:before{left:0}
+#app:after{right:0;transform:scaleX(-1)}
+.main{position:relative;padding:1.5rem 0}
+.main:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    conic-gradient(from 146deg at 24% -12%,transparent 0deg,rgba(255,214,130,.17) 7deg,transparent 14deg),
+    conic-gradient(from 200deg at 76% -12%,transparent 0deg,rgba(255,214,130,.17) 7deg,transparent 14deg)}
+.control-group{position:fixed;z-index:6}
+.icon-button{color:#fff}
+
+/* title */
+.title,.title:is(*){max-width:58rem;width:100%;margin:0 0 3rem}
+.title .lucky-title{display:block;width:100%;height:auto;filter:drop-shadow(0 .5rem 1.1rem rgba(0,0,0,.45))}
+.byline{position:relative;display:flex;align-items:center;justify-content:center;gap:.8rem;color:#fff;font-size:2.4rem;line-height:1;margin-top:.75rem}
+.title .byline .mai{display:block;width:20rem;height:auto}
+.byline span{transform:translateY(-.1rem)}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.62}}
+.bulb0{animation:twinkle 2.4s ease-in-out infinite}
+.bulb1{animation:twinkle 2.4s ease-in-out -1.2s infinite}
+
+/* cinema letter board */
+.slot__outer{background:url(../images/marquee-frame.svg) 0 0/100% 100% no-repeat,linear-gradient(180deg,#8d101b,#5d0912);
+  box-shadow:0 0 0 3px var(--gold),0 1.2rem 2.4rem rgba(0,0,0,.5);border-radius:1rem}
+.slot__inner{background:var(--board);border-radius:.4rem;box-shadow:inset 0 0 2.5rem rgba(214,134,30,.35)}
+.slot__shadow{display:none}
+.reel>div{color:var(--ink);font-family:"Bebas Neue","Microsoft JhengHei","Microsoft YaHei","PingFang TC",Arial,sans-serif;font-size:6rem;font-weight:400;letter-spacing:.02em}
+
+/* buttons */
+.solid-button,#draw-button{background:linear-gradient(180deg,#ffd978,#eda32c);color:var(--ink);font-family:"Bebas Neue",Arial,sans-serif;font-weight:400;letter-spacing:.06em;border-radius:.5rem;box-shadow:0 .35rem 0 #8a4a0c,0 .9rem 1.6rem rgba(0,0,0,.4)}
+.solid-button:hover{background:linear-gradient(180deg,#ffe39a,#f5b240)}
+.solid-button:active{transform:translateY(.2rem);box-shadow:0 .15rem 0 #8a4a0c}
+.solid-button:focus-visible,.icon-button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.solid-button:disabled,.solid-button:disabled:hover{background:linear-gradient(180deg,#ffd978,#eda32c);opacity:.55}
+#draw-button{font-size:2.6rem;line-height:1;padding:.85rem 1rem .7rem;width:20rem;margin-top:3rem}
+.solid-button--danger,.solid-button--danger:hover{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+
+/* settings */
+.settings__panel{background:#2a0a1b}
+.settings__title{font-family:"Bebas Neue",Arial,sans-serif;font-weight:400;font-size:3rem;line-height:1;color:#ffd978}
+.input-group{margin-bottom:2.25rem}
+.input-label{font-size:1.35rem;margin-bottom:.9rem}
+.input-field,.input-field:read-only{background:var(--board);box-shadow:none;padding:1.25rem}
+.input--switch{box-shadow:none}
+.input--switch input:checked+.slider{background:#ffd978}
+.input--switch input:checked+.slider:before{background:var(--red)}
+.input--switch input:focus-visible+.slider{outline:3px solid #fff;outline-offset:3px}
+
+.sunburst{opacity:.4}
+
+@media(max-width:1599px),(max-height:900px){
+  .title,.title:is(*){max-width:42rem;margin-bottom:1.8rem}
+  .byline{font-size:1.65rem}.title .byline .mai{width:13.5rem}
+  #draw-button{font-size:2.1rem;width:16rem;margin-top:2.4rem}
+}
+@media(max-width:767px){
+  .title,.title:is(*){max-width:24rem;margin-bottom:1.6rem}
+  .byline{font-size:1.2rem;gap:.5rem}.title .byline .mai{width:9.5rem}
+  #draw-button{font-size:1.7rem;width:12rem;margin-top:2rem;padding:.7rem 1rem .55rem}
+  #app:before,#app:after{width:12vw;opacity:.75}
+}
+@media(prefers-reduced-motion:reduce){.bulb0,.bulb1,.sunburst>img{animation:none}}
+
+/* music choice */
+.music{border:0;margin:0 0 2.25rem;padding:0;min-width:0}
+.music legend{padding:0}
+.music__row{display:flex;align-items:center;gap:1rem;border-top:1px solid rgba(255,255,255,.18)}
+.music__row:last-child{border-bottom:1px solid rgba(255,255,255,.18)}
+.music__row label{flex:1;display:flex;align-items:center;gap:.85rem;padding:.85rem 0;font-size:1.25rem;cursor:pointer}
+.music__row input{width:1.4rem;height:1.4rem;margin:0;accent-color:#ffd978;flex:none}
+.music-play{min-width:5.5rem;padding:.45rem .9rem;border:0;border-radius:.35rem;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:1.1rem;cursor:pointer}
+.music-play:hover{background:rgba(255,255,255,.24)}
+.music-play:focus-visible,.music__row input:focus-visible{outline:3px solid #fff;outline-offset:3px}
